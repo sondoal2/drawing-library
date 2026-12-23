@@ -38,6 +38,14 @@
   .src { margin: .9rem 0 0; }
   .note { font-size: .8rem; color: #999; margin: .6rem 0 0; }
   .empty { font-size: .8rem; color: #999; }
+  .st { font-size: .8rem; color: #999; margin: 1.4rem 0 .8rem; }
+  .row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.4rem .85rem; --m: 6.6px; }
+  @media (hover: hover) and (pointer: fine) { .row { --m: 10px; } }
+  figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+  figure svg { display: block; overflow: visible; }
+  figcaption { margin-top: .4rem; text-align: center; line-height: 1.3; }
+  figcaption b { display: block; font-size: .95rem; font-weight: 600; }
+  figcaption span { font-size: .7rem; color: #999; }
 </style>
 </head>
 <body>
@@ -96,7 +104,12 @@
 
   <details>
     <summary><span class="name">شجر</span><span class="what">تقني · منمنمات</span></summary>
-    <div class="in"><p class="empty">فاضي لسا.</p></div>
+    <div class="in">
+      <p class="st">تقني</p>
+      <div class="row" id="trees-tech"></div>
+      <p class="st">منمنمات</p>
+      <div class="row" id="trees-mini"></div>
+    </div>
   </details>
 
   <details>
@@ -119,5 +132,6 @@
     <div class="in"><p class="empty">فاضي لسا.</p></div>
   </details>
 </main>
+<script src="trees.js"></script>
 </body>
 </html>
