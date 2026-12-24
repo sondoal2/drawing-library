@@ -58,6 +58,8 @@
   figcaption { margin-top: .4rem; text-align: center; line-height: 1.3; }
   figcaption b { display: block; font-size: .95rem; font-weight: 600; }
   figcaption span { font-size: .7rem; color: #999; }
+  .leg { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; justify-content: center; margin-top: .8rem; font: 300 .52rem 'Readex Pro', Arial, sans-serif; letter-spacing: .06em; color: #A6A7AB; }
+  .leg span { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
   .sheet .row { justify-content: center; direction: rtl; padding: .6rem 0 .2rem; }
   .sheet figcaption b { color: #F3F3ED; font-weight: 400; font-size: .8rem; }
   .sheet figcaption span { color: #8C8D91; }
@@ -191,6 +193,10 @@
   <details>
     <summary><span class="name">شجر</span><span class="what">أربع طرق · تقني · منمنمات</span></summary>
     <div class="in">
+      <p class="st">ثلاث لغات جديدة · تجربة</p>
+      <div class="way"><p class="wn"><b>بيرلي ماركس</b><span>مخطط: كل نوع كتلة بنقشتها</span></p><div class="sheet" id="style-burle"></div></div>
+      <div class="way"><p class="wn"><b>لينا</b><span>خط يد حر بوزن واحد</span></p><div class="sheet" id="style-lina"></div></div>
+      <div class="way"><p class="wn"><b>زربية</b><span>الشجرة علامة من معيّنات النسيج</span></p><div class="sheet" id="style-zarbiya"></div></div>
       <p class="st">منمنمات بلغة كازا DNA</p>
       <div class="way"><p class="wn"><b>منمنمات</b><span>نفس النقشات، أبيض ورماديات على الغامق</span></p><div class="sheet"><div class="row" id="trees-mini-casa"></div></div></div>
       <p class="st">تجربة · من صورة حقيقية</p>
@@ -231,5 +237,6 @@
 <script src="trees.js"></script>
 <script src="ways.js"></script>
 <script src="trace.js"></script>
+<script src="styles.js"></script>
 </body>
 </html>
