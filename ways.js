@@ -67,7 +67,7 @@
     return { cx: lean, cy, R, L };
   }
   function fronds(o, r) {
-    const ty = -(o.h - o.cw * .3), R = o.cw / 2, lean = (r() - .5) * .7, n = 13, F = [];
+    const ty = -(o.h - o.cw * .4), R = o.cw / 2, lean = (r() - .5) * .7, n = 13, F = [];
     for (let i = 0; i < n; i++) {
       const a = -Math.PI / 2 + (i / (n - 1) - .5) * Math.PI * 1.3 + (r() - .5) * .12, L = R * (.86 + r() * .2);
       const B = [lean, ty], T = [lean + Math.cos(a) * L, ty + Math.sin(a) * L * .8 + L * .32 * Math.abs(Math.cos(a))];
@@ -258,13 +258,15 @@
   ];
   const WIDTH = 37.6, TOP = 19.4, PY = 7, BOTTOM = 12.6;
   function sheet(way, seedShift) {
-    let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${-TOP} ${WIDTH} ${TOP + BOTTOM}" style="display:block;width:100%;height:auto">`;
+    let s = '<div class="pos">' + [5, 10, 15].map(m => `<i style="top:${f((TOP - m) / (TOP + BOTTOM) * 100)}%">${m}</i>`).join('');
+    s += `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${-TOP} ${WIDTH} ${TOP + BOTTOM}" style="display:block;width:100%;height:auto">`;
+    s += `<path d="M1.6 -5H${WIDTH}M1.6 -10H${WIDTH}M1.6 -15H${WIDTH}" fill="none" stroke="#6A6B6F" stroke-width=".6" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>`;
     TREES.forEach(t => {
       const g = way[t.kind](t, rng(t.seed + seedShift));
       s += `<g transform="translate(${t.x} 0)">${g.e}</g><g transform="translate(${t.x} ${PY})">${g.p}</g>`;
     });
-    s += `<path d="M0 0H${WIDTH}" fill="none" stroke="${W}" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`;
-    s += '<div class="lab">' + TREES.map(t => `<span style="left:${f(t.x / WIDTH * 100)}%">${t.label}<br>${t.h} m</span>`).join('') + '</div>';
+    s += `<path d="M0 0H${WIDTH}" fill="none" stroke="${W}" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>`;
+    s += '<div class="lab">' + TREES.map((t, i) => `<span style="left:${f(t.x / WIDTH * 100)}%">0${i + 1} ${t.label}<br>${t.h} m</span>`).join('') + '</div>';
     return s;
   }
   [['way-a', A, 0], ['way-b', B, 0], ['way-c', C, 0], ['way-d', D, 0]].forEach(w => {
