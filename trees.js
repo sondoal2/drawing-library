@@ -93,7 +93,9 @@
   }
 
   /* ---------- منمنمات ---------- */
-  const TR = '#a5452b', TR2 = '#7d3220', DG = '#1f5140', MG = '#3f7d4f', LG = '#c6c23c', YL = '#e2c940', PU = '#7d5ba6', PU2 = '#a98fd3';
+  let TR = '#a5452b', TR2 = '#7d3220', DG = '#1f5140', MG = '#3f7d4f', LG = '#c6c23c', YL = '#e2c940', PU = '#7d5ba6', PU2 = '#a98fd3', DR = '#b9895a', SC = '#c9774f', FR = '#d9822b';
+  /* نفس النقشات بلغة كازا DNA: أبيض ورماديات على #161616، بلا أصفر */
+  function casa() { TR = '#8C8D91'; TR2 = '#4A4B4E'; DG = '#3B3C3E'; MG = '#4A4B4E'; LG = '#C9CACD'; YL = '#F3F3ED'; PU = '#F3F3ED'; PU2 = '#A6A7AB'; DR = '#6A6B6F'; SC = '#C9CACD'; FR = '#F3F3ED'; }
   function qpt(B, C, T, t) { const u = 1 - t; return [u * u * B[0] + 2 * u * t * C[0] + t * t * T[0], u * u * B[1] + 2 * u * t * C[1] + t * t * T[1]]; }
   function qtan(B, C, T, t) { const u = 1 - t; const x = 2 * u * (C[0] - B[0]) + 2 * t * (T[0] - C[0]), y = 2 * u * (C[1] - B[1]) + 2 * t * (T[1] - C[1]); const l = Math.hypot(x, y) || 1; return [x / l, y / l]; }
   function frond(B, a, L, w, fill) {
@@ -157,7 +159,7 @@
     let s = `<path d="M-.28 0L.28 0L.19 ${f(ty)}L-.19 ${f(ty)}Z" fill="${TR}"/>`, d = '';
     for (let y = -.7; y > ty + .6; y -= .7) d += `M-.26 ${f(y)}L.26 ${f(y)}`;
     s += `<path d="${d}" stroke="${TR2}" stroke-width=".06" fill="none"/>`;
-    [.5 * Math.PI - .5, .5 * Math.PI, .5 * Math.PI + .5].forEach(a => { s += sector(0, ty + .1, a, .5, R * .55, '#b9895a'); });
+    [.5 * Math.PI - .5, .5 * Math.PI, .5 * Math.PI + .5].forEach(a => { s += sector(0, ty + .1, a, .5, R * .55, DR); });
     const order = [-.05, -3.09, -.45, -2.69, -.85, -2.29, -1.25, -1.89, -1.57];
     order.forEach((a, i) => { s += sector(0, ty, a, .62, R * (i > 5 ? 1 : .92), i % 2 ? YL : LG); });
     return s;
@@ -170,7 +172,7 @@
       for (let k = -1; k <= 1; k++) {
         const x = k * .3 + (row % 2 ? .15 : 0) - .08;
         if (Math.abs(x) > .34) continue;
-        s += `<path d="M${f(x)} ${f(y - .2)}L${f(x + .12)} ${f(y)}L${f(x)} ${f(y + .2)}L${f(x - .12)} ${f(y)}Z" fill="#c9774f"/>`;
+        s += `<path d="M${f(x)} ${f(y - .2)}L${f(x + .12)} ${f(y)}L${f(x)} ${f(y + .2)}L${f(x - .12)} ${f(y)}Z" fill="${SC}"/>`;
       }
     }
     const n = 11, R = o.cw / 2;
@@ -180,7 +182,7 @@
       s += frond([0, ty], a, R * (.9 + (j % 3) * .05), R * .2, j % 2 ? LG : YL);
     });
     [[-.55, .5], [.5, .6]].forEach(c => {
-      for (let k = 0; k < 7; k++) s += `<circle cx="${f(c[0] + (k % 3) * .2 - .2)}" cy="${f(ty + c[1] + Math.floor(k / 3) * .22)}" r=".13" fill="#d9822b"/>`;
+      for (let k = 0; k < 7; k++) s += `<circle cx="${f(c[0] + (k % 3) * .2 - .2)}" cy="${f(ty + c[1] + Math.floor(k / 3) * .22)}" r=".13" fill="${FR}"/>`;
     });
     return s;
   }
@@ -198,4 +200,6 @@
   const tech = document.getElementById('trees-tech'), mini = document.getElementById('trees-mini');
   if (tech) tech.innerHTML = TREES.map(t => fig(svg(t.cw * 1.25 + .8, t.h + .8, PLAN_ZONE, t.tech(t, rng(t.seed)) + plan(t.cw)), t)).join('');
   if (mini) mini.innerHTML = TREES.map(t => fig(svg(t.cw + 1, t.h + .8, .2, t.mini(t, rng(t.seed + 100))), t)).join('');
+  const mc = document.getElementById('trees-mini-casa');
+  if (mc) { casa(); mc.innerHTML = TREES.map(t => fig(svg(t.cw + 1, t.h + .8, .2, t.mini(t, rng(t.seed + 100))), t)).join(''); }
 })();
